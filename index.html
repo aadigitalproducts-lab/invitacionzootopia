@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zootopia VIP Access</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&family=Russo+One&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- HTML2Canvas for Screenshots -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #00ffff;
+            --secondary: #ff00ff;
+            --accent: #ffae00;
+            --dark-bg: #050510;
+
+            --glass-panel: rgba(25, 25, 40, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --neon-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark-bg);
+            /* Complex mesh gradient background */
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 255, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.15) 0%, transparent 40%),
+                linear-gradient(to bottom, #0a0a12, #1a1a2e);
+            color: #fff;
+            padding-bottom: 90px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Texture & City Vibes */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.4), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.2), transparent 25%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* FLOATING AMBIANCE */
+        .ambient-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .float-icon {
+            position: absolute;
+            bottom: -50px;
+            font-size: 2rem;
+            opacity: 0.15;
+            color: rgba(255, 255, 255, 0.5);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1,
+        h2,
+        h3 {
+            font-family: 'Russo One', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            line-height: 0.9;
+            background: linear-gradient(to bottom right, #ffffff, #d7d7d7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.7));
+            margin: 20px 0;
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from {
+                filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4));
+            }
+
+            to {
+                filter: drop-shadow(0 0 15px rgba(255, 0, 255, 0.6));
+            }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--primary), transparent);
+            box-shadow: 0 0 5px var(--primary);
+        }
+
+        /* --- COMPONENTS --- */
+        .glass-card {
+            background: rgba(13, 13, 25, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(0, 255, 255, 0.05);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 0, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Holographic Border Effect */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary), var(--primary), transparent);
+            opacity: 0.8;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            text-align: center;
+            border-radius: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            box-shadow: 0 5px 25px rgba(0, 198, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+            transform: scale(0);
+            transition: transform 0.5s;
+        }
+
+        .btn:hover .btn-glow {
+            transform: scale(1);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .badge-3d {
+            width: 100px;
+            height: 120px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            clip-path: polygon(50% 0, 100% 20%, 100% 80%, 50% 100%, 0 80%, 0 20%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: #3d2b00;
+            box-shadow: 0 0 50px var(--accent);
+            animation: shine 4s infinite linear, floatBadge 3s infinite ease-in-out;
+            position: relative;
+            z-index: 20;
+        }
+
+        .badge-3d::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transform: translateX(-100%);
+            animation: sheen 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+
+            100% {
+                filter: hue-rotate(20deg);
+            }
+        }
+
+        @keyframes floatBadge {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes sheen {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* --- COUNTDOWN --- */
+        .countdown-modern {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            border-radius: 12px;
+            min-width: 65px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .time-val {
+            font-family: 'Russo One';
+            font-size: 1.8rem;
+            background: linear-gradient(to bottom, #fff, #bbb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .time-lbl {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* --- TRANSIT --- */
+        .transit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .transit-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .transit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: 0.5s;
+        }
+
+        .transit-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .transit-card:hover {
+            border-color: var(--primary);
+            background: rgba(0, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* --- CHARACTER BACKGROUND LAYER --- */
+        .char-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            /* STRICTLY BEHIND EVERYTHING */
+            overflow: hidden;
+        }
+
+        .char-img {
+            position: absolute;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+            animation: floatChar 6s ease-in-out infinite;
+            border-radius: 20px;
+            max-width: 150px;
+        }
+
+        /* Positions relative to the viewport/fixed layer */
+        .fox-pos {
+            top: 15%;
+            right: -20px;
+            transform: rotate(10deg);
+            --r: 10deg;
+        }
+
+        .bunny-pos {
+            bottom: 15%;
+            left: -20px;
+            transform: rotate(-10deg);
+            --r: -10deg;
+        }
+
+        .sloth-pos {
+            top: 50%;
+            right: -30px;
+            transform: rotate(-5deg);
+            width: 140px;
+            --r: -5deg;
+        }
+
+        .gazelle-pos {
+            bottom: 30%;
+            left: -10px;
+            transform: rotate(10deg);
+            width: 140px;
+            --r: 10deg;
+        }
+
+        @keyframes floatChar {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(var(--r, 0deg));
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 2deg));
+            }
+        }
+
+        /* Ensure Main Content is Above */
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        #main-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        /* --- STICKY NAV --- */
+        .nav-island {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            height: 70px;
+            background: rgba(20, 20, 30, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .nav-icon {
+            font-size: 1.4rem;
+            color: #666;
+            transition: 0.3s;
+            position: relative;
+            padding: 10px;
+        }
+
+        .nav-icon.active {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .nav-icon.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        /* --- MUSIC FAB --- */
+        .music-fab {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff00cc, #333399);
+            box-shadow: 0 5px 20px rgba(255, 0, 204, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 900;
+            animation: bounce 3s infinite;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* --- ANIMATIONS --- */
+        .char-img {
+            position: absolute;
+            width: 150px;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.2));
+            transition: transform 0.1s;
+        }
+
+        .fox-pos {
+            top: 150px;
+            right: -50px;
+            z-index: -1;
+            transform: rotate(-10deg);
+        }
+
+        .bunny-pos {
+            bottom: 0;
+            left: -50px;
+            width: 180px;
+            transform: rotate(10deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- POLICE FLASH OVERLAY -->
+    <div id="police-flash"></div>
+
+    <!-- CASE FILE OVERLAY -->
+    <div id="case-overlay">
+        <div class="case-wrapper" onclick="openCase()">
+            <div class="case-folder">
+                <div class="case-back"></div>
+                <div class="case-paper">
+                    <div class="paper-content">
+                        <h3>CONFIDENTIAL</h3>
+                        <p>ZPD INTELLIGENCE</p>
+                        <i class="fas fa-user-secret" style="font-size:3rem; margin-top:10px;"></i>
+                    </div>
+                </div>
+                <div class="case-front">
+                    <div class="case-label">
+                        <span>TOP SECRET</span>
+                    </div>
+                    <div class="case-seal">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top:250px; color:#aaa; font-family:'Courier New'; letter-spacing:2px; font-weight:bold;">
+                TOUCH TO DECLASSIFY</p>
+        </div>
+    </div>
+
+    <!-- LOCK SCREEN (Hidden initially) -->
+    <div id="lock-screen" class="hidden">
+        <div class="glass-card text-center"
+            style="max-width:350px; margin:0 auto; padding:40px; border-color:var(--primary); box-shadow:0 0 50px var(--primary);">
+            <i class="fas fa-shield-alt"
+                style="font-size:4rem; color:var(--primary); margin-bottom:20px; animation: pulse 2s infinite;"></i>
+            <h2 style="font-family:'Russo One'; margin-bottom:10px;">PUESTO DE CONTROL</h2>
+            <p style="margin-bottom:25px; opacity:0.8;">Identifíquese, Cadete.</p>
+
+            <input type="text" id="agent-input" placeholder="Tu Nombre"
+                style="width:100%; padding:15px; background:rgba(255,255,255,0.1); border:2px solid var(--primary); color:white; border-radius:10px; margin-bottom:20px; text-align:center; font-size:1.2rem;">
+
+            <button class="btn btn-primary" onclick="unlockSystem()">
+                <i class="fas fa-fingerprint"></i> ACCEDER
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT (Wrapped for fade-in) -->
+    <div id="main-content">
+        <!-- WEATHER TICKER -->
+        <div class="weather-ticker">
+            <div class="ticker-wrap">
+                <div class="ticker-item">☀️ Plaza Sahara: 40°C</div>
+                <div class="ticker-item">❄️ Tundratown: -12°C</div>
+                <div class="ticker-item">🌧️ Distrito Forestal: 24°C / Lluvia Ligera</div>
+                <div class="ticker-item">🐭 Pequeña Rodencia: Buen Clima</div>
+                <div class="ticker-item">🦁 Centro: Tráfico Pesado en Av. Sabana</div>
+            </div>
+        </div>
+
+        <style>
+            .weather-ticker {
+                background: linear-gradient(90deg, #001a33, #003366);
+                color: #00ffff;
+                padding: 5px 0;
+                font-family: 'Courier New', monospace;
+                font-size: 0.8rem;
+                overflow: hidden;
+                border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+                white-space: nowrap;
+            }
+
+            .ticker-wrap {
+                display: inline-block;
+                animation: ticker 20s linear infinite;
+            }
+
+            .ticker-item {
+                display: inline-block;
+                padding: 0 20px;
+            }
+
+            @keyframes ticker {
+                0% {
+                    transform: translateX(100%);
+                }
+
+                100% {
+                    transform: translateX(-100%);
+                }
+            }
+
+            /* ID CARD STYLES */
+            .id-card {
+                background: linear-gradient(135deg, #e6e6e6, #fff);
+                color: #333;
+                border-radius: 15px;
+                padding: 15px;
+                display: flex;
+                gap: 15px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+                position: relative;
+                overflow: hidden;
+                border: 2px solid #ccc;
+                margin-bottom: 30px;
+                transform: rotate(-2deg);
+            }
+
+            .id-card::before {
+                content: 'ZPD OFFICIAL';
+                position: absolute;
+                top: 10px;
+                right: -30px;
+                background: rgba(0, 0, 0, 0.1);
+                color: rgba(0, 0, 0, 0.1);
+                font-size: 3rem;
+                font-weight: bold;
+                transform: rotate(45deg);
+                pointer-events: none;
+            }
+
+            .id-photo-box {
+                width: 80px;
+                height: 100px;
+                background: #ccc;
+                border: 2px solid #333;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                color: #666;
+            }
+
+            .id-info h4 {
+                margin: 0;
+                color: #003366;
+                font-family: 'Russo One';
+                text-transform: uppercase;
+                border-bottom: 2px solid #ffae00;
+                display: inline-block;
+                margin-bottom: 5px;
+            }
+
+            .id-row {
+                font-size: 0.8rem;
+                margin-bottom: 2px;
+                font-family: 'Courier New', monospace;
+                font-weight: bold;
+            }
+
+            .zpd-badge-small {
+                position: absolute;
+                bottom: 10px;
+                right: 10px;
+                font-size: 2rem;
+                color: #ffae00;
+                filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+            }
+        </style>
+        <!-- ASSETS -->
+        <audio id="bg-music" loop>
+            <source src="https://media.vocaroo.com/mp3/1mBd8uGjoAUw" type="audio/mpeg">
+        </audio>
+        <!-- SFX -->
+        <audio id="sfx-siren" src="https://www.myinstants.com/media/sounds/police-siren-sound-effect.mp3"></audio>
+        <audio id="sfx-howl" src="https://www.myinstants.com/media/sounds/wolf-howl.mp3"></audio>
+
+
+
+        <section id="hero" class="container hero">
+            <div class="badge-3d">
+                <i class="fas fa-paw"></i>
+            </div>
+            <p
+                style="letter-spacing: 2px; text-transform: uppercase; margin-top: 20px; font-weight: 500; color: var(--accent);">
+                Top Secret Event</p>
+            <h1 class="main-title">ZOOTOPIA<br>NIGHTS</h1>
+
+
+
+            <!-- BIRTHDAY AGENT PHOTO (ZPD STYLE) -->
+            <style>
+                .zpd-profile {
+                    position: relative;
+                    width: 200px;
+                    height: 200px;
+                    margin: 10px auto 40px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
+
+                .zpd-halo {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    border: 3px solid var(--accent);
+                    /* Gold ring */
+                    border-radius: 50%;
+                    box-shadow: 0 0 25px rgba(255, 174, 0, 0.6);
+                    animation: radarPulse 3s infinite linear;
+                }
+
+                .zpd-photo {
+                    width: 170px;
+                    /* Smaller than container to leave gap */
+                    height: 170px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    border: 4px solid #fff;
+                    z-index: 2;
+                    position: relative;
+                }
+
+                .zpd-rank {
+                    position: absolute;
+                    bottom: -15px;
+                    z-index: 3;
+                    background: linear-gradient(180deg, #003366, #001a33);
+                    /* ZPD Navy */
+                    color: var(--accent);
+                    /* ZPD Gold text */
+                    padding: 8px 24px;
+                    border-radius: 50px;
+                    border: 2px solid var(--accent);
+                    font-family: 'Russo One', sans-serif;
+                    font-size: 1rem;
+                    text-transform: uppercase;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+                }
+
+                @keyframes radarPulse {
+                    0% {
+                        transform: scale(0.95);
+                        opacity: 0.8;
+                        box-shadow: 0 0 10px var(--accent);
+                    }
+
+                    50% {
+                        transform: scale(1.05);
+                        opacity: 0.4;
+                        box-shadow: 0 0 30px var(--accent);
+                    }
+
+                    100% {
+                        transform: scale(0.95);
+                        opacity: 0.8;
+                        box-shadow: 0 0 10px var(--accent);
+                    }
+                }
+            </style>
+
+            <div class="zpd-profile">
+                <div class="zpd-halo"></div>
+                <!-- IMAGE SOURCE KEPT AS REQUESTED -->
+                <img src="birthday_cadet.jpg" alt="Agente Especial" class="zpd-photo">
+
+                <div class="zpd-rank">
+                    <i class="fas fa-star"></i> AGENTE ESPECIAL
+                </div>
+            </div>
+
+            <p id="greeting" style="font-size: 1.1rem; color: #aaa; margin-bottom: 25px;">Agente no identificado...</p>
+
+            <div class="glass-card" style="padding: 20px;">
+                <div
+                    style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 5px;">
+                    <i class="fas fa-calendar-alt" style="color: var(--secondary);"></i>
+                    <span style="font-weight: 800;">OCT 25, 2026</span>
+                </div>
+                <div style="font-size: 0.9rem; opacity: 0.7;">El Pueblito, Dgo. • 16:00 HRS</div>
+
+                <div class="countdown-modern" id="countdown">
+                    <!-- JS -->
+                </div>
+            </div>
+
+            <!-- AGENT TOOLS -->
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:30px;">
+                <button class="tool-btn" onclick="toolSiren()">
+                    <i class="fas fa-lightbulb" style="color:#ff3333;"></i>
+                    <small>SIRENA</small>
+                </button>
+                <button class="tool-btn" onclick="toolDonuts()">
+                    <i class="fas fa-cookie-bite" style="color:#ff00ff;"></i>
+                    <small>DONAS</small>
+                </button>
+                <button class="tool-btn" onclick="toolHowl()">
+                    <i class="fas fa-moon" style="color:#33ccff;"></i>
+                    <small>AULLIDO</small>
+                </button>
+            </div>
+
+            <a href="#rsvp" class="btn btn-primary" style="margin-top: 30px;">
+                CONFIRMAR ASISTENCIA <span class="btn-glow"></span>
+            </a>
+        </section>
+
+        <!-- ZPD ID CARD SECTION (DOWNLOADABLE + QR) -->
+        <style>
+            /* ID CARD STYLES */
+            .id-card-container {
+                perspective: 1000px;
+                margin-bottom: 20px;
+            }
+
+            .id-card {
+                background: linear-gradient(135deg, #f0f0f0, #ffffff);
+                color: #333;
+                border-radius: 12px;
+                padding: 15px;
+                display: grid;
+                grid-template-columns: 80px 1fr 60px;
+                gap: 10px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+                position: relative;
+                overflow: hidden;
+                border: 1px solid #999;
+                transform: rotate(-1deg);
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .id-card::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: linear-gradient(90deg, #003366 30%, #ffae00 30%, #ffae00 40%, #003366 40%);
+            }
+
+            .id-photo-box {
+                width: 80px;
+                height: 90px;
+                background: #ddd;
+                border: 2px solid #003366;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                color: #666;
+                overflow: hidden;
+            }
+
+            .id-info {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .id-info h4 {
+                margin: 0 0 5px 0;
+                color: #003366;
+                font-family: 'Russo One';
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .id-row {
+                font-size: 0.7rem;
+                margin-bottom: 1px;
+                font-family: 'Courier New', monospace;
+                font-weight: bold;
+                white-space: nowrap;
+            }
+
+            .id-qr {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .qr-img {
+                width: 55px;
+                height: 55px;
+                mix-blend-mode: multiply;
+            }
+
+            .status-stamp {
+                color: #009933;
+                font-size: 0.5rem;
+                font-weight: bold;
+                border: 1px solid #009933;
+                padding: 2px 4px;
+                margin-top: 5px;
+                transform: rotate(-10deg);
+                text-transform: uppercase;
+            }
+
+            .zpd-watermark {
+                position: absolute;
+                bottom: -20px;
+                right: -20px;
+                font-size: 5rem;
+                color: rgba(0, 51, 102, 0.05);
+                pointer-events: none;
+                z-index: 1;
+            }
+        </style>
+
+        <section class="container" id="badge-section">
+            <h2 class="section-title"><i class="fas fa-id-card"></i> Tu Credencial</h2>
+            <div class="glass-card">
+                <div class="id-card-container">
+                    <div class="id-card" id="my-badge">
+                        <!-- Watermark -->
+                        <i class="fas fa-shield-alt zpd-watermark"></i>
+
+                        <div class="id-photo-box">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+
+                        <div class="id-info" style="z-index: 2;">
+                            <h4>ZPD ACCESS PASS</h4>
+                            <div class="id-row">AGENT: <span id="badge-name" style="color:#b30000;">PENDING</span></div>
+                            <div class="id-row">RANK: <span id="badge-rank">RECRUIT</span></div>
+                            <div class="id-row">UNIT: <span id="badge-species">K-9</span></div>
+                            <div class="id-row">EXP: <span style="color:#003366;">OCT 25 2026</span></div>
+                        </div>
+
+                        <div class="id-qr" style="z-index: 2;">
+                            <img src="" id="badge-qr" class="qr-img" alt="QR">
+                            <div class="status-stamp">GRANTED</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" style="background: var(--primary); color: #000; font-weight:bold;"
+                    onclick="downloadBadge()">
+                    <i class="fas fa-download"></i> DESCARGAR CREDENCIAL
+                </button>
+            </div>
+        </section>
+
+        <!-- ITINERARY -->
+        <section id="plan" class="container">
+            <h2 class="section-title"><i class="fas fa-list-ul"></i> Misión del Día</h2>
+            <div class="glass-card">
+                <div style="position: relative; padding-left: 20px; border-left: 2px solid rgba(255,255,255,0.1);">
+                    <!-- Items -->
+                    <div style="margin-bottom: 30px; position: relative;">
+                        <i class="fas fa-circle"
+                            style="position: absolute; left: -27px; top: 0; color: var(--primary); font-size: 0.8rem; background: var(--dark-bg); box-shadow: 0 0 10px var(--primary);"></i>
+                        <h3 style="color: var(--primary);">16:00 HRS</h3>
+                        <p style="opacity: 0.8;">Infiltración (Llegada)</p>
+                    </div>
+                    <div style="margin-bottom: 30px; position: relative;">
+                        <i class="fas fa-circle"
+                            style="position: absolute; left: -27px; top: 0; color: var(--secondary); font-size: 0.8rem; background: var(--dark-bg); box-shadow: 0 0 10px var(--secondary);"></i>
+                        <h3 style="color: var(--secondary);">17:30 HRS</h3>
+                        <p style="opacity: 0.8;">Recarga de Energía (Comida)</p>
+                    </div>
+                    <div style="position: relative;">
+                        <i class="fas fa-circle"
+                            style="position: absolute; left: -27px; top: 0; color: var(--accent); font-size: 0.8rem; background: var(--dark-bg); box-shadow: 0 0 10px var(--accent);"></i>
+                        <h3 style="color: var(--accent);">19:00 HRS</h3>
+                        <p style="opacity: 0.8;">Operación Baile</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSIT -->
+        <section id="transit" class="container" style="position: relative;">
+            <h2 class="section-title"><i class="fas fa-map-signs"></i> Ubicación y Transporte</h2>
+            <div class="glass-card">
+                <!-- MAP CONTAINER -->
+                <div
+                    style="width: 100%; height: 250px; border-radius: 15px; overflow: hidden; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                    <iframe
+                        src="https://maps.google.com/maps?q=El%20Pueblito%2C%20Durango&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="transit-grid">
+                    <a href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=23.9686&dropoff[longitude]=-104.7200&dropoff[nickname]=El%20Pueblito%2C%20Durango&dropoff[formatted_address]=El%20Pueblito%2C%20Durango%2C%20Mexico"
+                        class="transit-card" target="_blank">
+                        <i class="fab fa-uber transit-icon"></i>
+                        <div>Pedir Unidad</div>
+                    </a>
+                    <a href="https://waze.com/ul?ll=23.9686,-104.7200&navigate=yes" class="transit-card"
+                        target="_blank">
+                        <i class="fab fa-waze transit-icon"></i>
+                        <div>Navegación</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANK -->
+        <section id="gift" class="container">
+            <h2 class="section-title"><i class="fas fa-gift"></i> Banco Lemming</h2>
+            <div class="glass-card text-center">
+                <i class="fas fa-envelope-open-text"
+                    style="font-size: 3rem; margin-bottom: 20px; background: linear-gradient(to bottom, #d4fc79, #96e6a1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                <p style="margin-bottom: 20px;">Tu presencia es el mejor regalo. Si deseas hacer un presente:</p>
+                <button class="btn" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);"
+                    onclick="copyBank()">
+                    <i class="far fa-copy"></i> COPIAR DATOS
+                </button>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <section id="rsvp" class="container" style="margin-bottom: 100px;">
+            <h2 class="section-title"><i class="fas fa-check-circle"></i> Confirmar</h2>
+            <div class="glass-card">
+                <input type="text" id="name" placeholder="Nombre del Agente"
+                    style="width: 100%; padding: 15px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white; margin-bottom: 15px; font-family: 'Outfit';">
+                <button class="btn btn-primary" onclick="sendRSVP()">ENVIAR REPORTE</button>
+            </div>
+        </section>
+
+        <!-- UI ELEMENTS -->
+        <div class="music-fab" onclick="toggleMusic()">
+            <i class="fas fa-music" id="music-icon"></i>
+        </div>
+
+        <!-- NAV ISLAND -->
+        <nav class="nav-island">
+            <a href="#hero" class="nav-icon active"><i class="fas fa-home"></i></a>
+            <a href="#plan" class="nav-icon"><i class="fas fa-calendar-week"></i></a>
+            <a href="#transit" class="nav-icon"><i class="fas fa-map-marker-alt"></i></a>
+            <a href="#gift" class="nav-icon"><i class="fas fa-gift"></i></a>
+        </nav>
+    </div>
+
+    <!-- NEW STYLES FOR LOCK & TOOLS -->
+    <style>
+        #main-content {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            pointer-events: none;
+        }
+
+        #main-content.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #case-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease 1s;
+        }
+
+        #case-overlay.hidden {
+            display: none;
+        }
+
+        /* Hide completely after use */
+
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(5, 5, 16, 0.6), rgba(5, 5, 16, 0.9)), url('header_couple.jpg') no-repeat center center/cover;
+            z-index: 9000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        #lock-screen.hidden {
+            display: none;
+        }
+
+        #lock-screen.unlocked {
+            transform: translateY(-100%);
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px 5px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tool-btn:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        #police-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0;
+            background: linear-gradient(90deg, rgba(255, 0, 0, 0.2) 0%, rgba(0, 0, 255, 0.2) 100%);
+            mix-blend-mode: overlay;
+        }
+
+        #police-flash.active {
+            animation: policeFlash 0.5s infinite alternate;
+            opacity: 1;
+        }
+
+        @keyframes policeFlash {
+            0% {
+                background: rgba(255, 0, 0, 0.5);
+            }
+
+            100% {
+                background: rgba(0, 0, 255, 0.5);
+            }
+        }
+
+        .shake-screen {
+            animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both infinite;
+        }
+
+        @keyframes shake {
+
+            10%,
+            90% {
+                transform: translate3d(-2px, 0, 0);
+            }
+
+            20%,
+            80% {
+                transform: translate3d(4px, 0, 0);
+            }
+
+            30%,
+            50%,
+            70% {
+                transform: translate3d(-8px, 0, 0);
+            }
+
+            40%,
+            60% {
+                transform: translate3d(8px, 0, 0);
+            }
+        }
+
+        /* ... Case styles preserved ... */
+        .case-wrapper {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .case-folder {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .case-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #d4b483;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .case-back::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 40%;
+            height: 20px;
+            background: #d4b483;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .case-paper {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: calc(100% - 20px);
+            height: calc(100% - 20px);
+            background: white;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.6s ease-out 0.4s;
+            z-index: 2;
+        }
+
+        .paper-content {
+            border: 2px dashed #d92b2b;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #d92b2b;
+        }
+
+        .case-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #e0c08b;
+            border-radius: 0 0 5px 5px;
+            transform-origin: bottom;
+            transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .case-label {
+            border: 4px solid #d92b2b;
+            padding: 5px 15px;
+            color: #d92b2b;
+            font-family: 'Courier New', monospace;
+            font-weight: 900;
+            font-size: 1.5rem;
+            transform: rotate(-5deg);
+            margin-bottom: 20px;
+            background: rgba(217, 43, 43, 0.1);
+        }
+
+        .case-seal {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #d92b2b;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 2px solid white;
+            animation: pulse 2s infinite;
+        }
+
+        .case-wrapper.open .case-front {
+            transform: rotateX(-180deg);
+        }
+
+        .case-wrapper.open .case-paper {
+            transform: translateY(-120px) scale(1.1);
+            z-index: 5;
+        }
+    </style>
+
+    <script>
+        // --- 1. OPEN CASE ---
+        function openCase() {
+            const wrapper = document.querySelector('.case-wrapper');
+            const overlay = document.getElementById('case-overlay');
+            const lockScreen = document.getElementById('lock-screen');
+
+            wrapper.classList.add('open');
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                // Show Lock Screen instead of Main directly
+                lockScreen.classList.remove('hidden');
+            }, 1200);
+        }
+
+        // --- 2. UNLOCK SYSTEM ---
+        function unlockSystem() {
+            const name = document.getElementById('agent-input').value;
+            if (!name) {
+                alert("¡Identifíquese Cadete!");
+                return;
+            }
+
+            document.getElementById('lock-screen').classList.add('unlocked');
+            document.getElementById('main-content').classList.add('active');
+
+            // Personal Greeting
+            document.getElementById('greeting').innerHTML = `Bienvenido al servicio, <span style="color:var(--primary); font-weight:bold;">Oficial ${name}</span>.`;
+
+            // GENERATE BADGE DATA
+            const badgeName = name.toUpperCase();
+            document.getElementById('badge-name').innerText = badgeName;
+
+            const ranks = ['OFICIAL', 'SARGENTO', 'TENIENTE', 'CAPITÁN', 'DETECTIVE'];
+            const species = ['ZORRO', 'CONEJO', 'PEREZOSO', 'TIGRE', 'BÚFALO', 'GACELA', 'HÁMSTER'];
+
+            document.getElementById('badge-rank').innerText = ranks[Math.floor(Math.random() * ranks.length)];
+            document.getElementById('badge-species').innerText = species[Math.floor(Math.random() * species.length)];
+
+            // Generate QR
+            const qrData = `ACCESO CONCEDIDO: ${badgeName} - OPERACIÓN ZOOTOPIA`;
+            document.getElementById('badge-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrData)}`;
+
+            // Start Music
+            const audio = document.getElementById('bg-music');
+            audio.play().catch(() => console.log("User Interaction Required"));
+            document.getElementById('music-icon').className = "fas fa-pause";
+
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: {
+                    y: 0.6
+                }
+            });
+        }
+
+        function downloadBadge() {
+            const badgeElement = document.getElementById('my-badge');
+
+            // Temporary scale up for better quality
+            html2canvas(badgeElement, {
+                scale: 3,
+                backgroundColor: null,
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `ZPD_Credencial_${document.getElementById('badge-name').innerText}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        // --- 3. TOOLS ---
+        function toolSiren() {
+            const el = document.getElementById('police-flash');
+            const sfx = document.getElementById('sfx-siren');
+            el.classList.add('active');
+            sfx.currentTime = 0;
+            sfx.play();
+            setTimeout(() => {
+                el.classList.remove('active');
+                sfx.pause();
+            }, 3000);
+        }
+
+        function toolDonuts() {
+            confetti({
+                particleCount: 50,
+                spread: 80,
+                shapes: ['circle'],
+                colors: ['#ff00ff', '#00ffff'],
+                scalar: 2
+            });
+            // Try to add donut emoji confetti
+            const defaults = {
+                startVelocity: 30,
+                spread: 360,
+                ticks: 60,
+                zIndex: 0
+            };
+            const randomInRange = (min, max) => Math.random() * (max - min) + min;
+            const particleCount = 20;
+            // Note: Canvas Confetti doesn't natively support text/emoji easily without plugin, using shapes for now.
+        }
+
+        function toolHowl() {
+            document.body.classList.add('shake-screen');
+            const sfx = document.getElementById('sfx-howl');
+            sfx.currentTime = 0;
+            sfx.play();
+            setTimeout(() => {
+                document.body.classList.remove('shake-screen');
+            }, 2000);
+        }
+
+        // --- 4. AMBIENT FLOAT ---
+        function createAmbiance() {
+            const container = document.createElement('div');
+            container.className = 'ambient-container';
+            document.body.prepend(container);
+
+            const icons = ['fas fa-paw', 'fas fa-shield-alt', 'fas fa-cookie-bite', 'fas fa-search', 'fas fa-star'];
+            const colors = ['rgba(0,255,255,0.3)', 'rgba(255,0,255,0.3)', 'rgba(255,174,0,0.3)', 'rgba(50,205,50,0.3)'];
+
+            for (let i = 0; i < 25; i++) {
+                const icon = document.createElement('i');
+                const rndIcon = icons[Math.floor(Math.random() * icons.length)];
+                icon.className = `float-icon ${rndIcon}`;
+
+                // Random Prop
+                icon.style.left = Math.random() * 100 + '%';
+                icon.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                icon.style.animationDelay = (Math.random() * 10) + 's';
+                icon.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                icon.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+                container.appendChild(icon);
+            }
+        }
+        createAmbiance();
+
+        // --- 4. AMBIENT FLOAT ---
+        function createAmbiance() {
+            const container = document.createElement('div');
+            container.className = 'ambient-container';
+            document.body.prepend(container);
+
+            const icons = ['fas fa-paw', 'fas fa-shield-alt', 'fas fa-cookie-bite', 'fas fa-search', 'fas fa-star'];
+            const colors = ['rgba(0,255,255,0.3)', 'rgba(255,0,255,0.3)', 'rgba(255,174,0,0.3)', 'rgba(50,205,50,0.3)'];
+
+            for (let i = 0; i < 25; i++) {
+                const icon = document.createElement('i');
+                const rndIcon = icons[Math.floor(Math.random() * icons.length)];
+                icon.className = `float-icon ${rndIcon}`;
+
+                // Random Prop
+                icon.style.left = Math.random() * 100 + '%';
+                icon.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                icon.style.animationDelay = (Math.random() * 10) + 's';
+                icon.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                icon.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+                container.appendChild(icon);
+            }
+        }
+        createAmbiance();
+
+        // --- PREVIOUS JS LOGIC PRESERVED ---
+
+
+        // --- GREETING ---
+        // This initial greeting is now handled by the lock screen and unlockSystem function.
+        // The original logic for setting greeting based on time of day is moved into unlockSystem.
+        // const h = new Date().getHours();
+        // const gText = h < 12 ? "Buenos días, Recluta." : (h < 19 ? "Buenas tardes, Oficial." : "Buenas noches, Agente.");
+        // document.getElementById('greeting').innerText = gText;
+
+        // --- COUNTDOWN ---
+        const target = new Date('Oct 25, 2026 16:00:00').getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = target - now;
+
+            const days = Math.floor(d / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((d % (1000 * 60)) / 1000);
+
+            document.getElementById('countdown').innerHTML = `
+                <div class="time-box"><span class="time-val">${days}</span><span class="time-lbl">Días</span></div>
+                <div class="time-box"><span class="time-val">${hours}</span><span class="time-lbl">Hrs</span></div>
+                <div class="time-box"><span class="time-val">${mins}</span><span class="time-lbl">Min</span></div>
+                <div class="time-box"><span class="time-val">${secs}</span><span class="time-lbl">Seg</span></div>
+            `;
+        }, 1000);
+
+        // --- PARALLAX ---
+        window.addEventListener('scroll', () => {
+            const sc = window.scrollY;
+            // Parallax removed due to image deletion
+        });
+
+        // --- UTILS ---
+        function copyBank() {
+            navigator.clipboard.writeText("1234 5678 9101 1121");
+            alert("¡Datos Bancarios Copiados! 🦊");
+            confetti({ origin: { y: 0.9 } });
+        }
+
+        function sendRSVP() {
+            const n = document.getElementById('name').value;
+            if (!n) return alert("Ingrese nombre");
+            window.open(`https://wa.me/55555555?text=Soy Agente ${n}, asisto.`);
+        }
+
+        const music = document.getElementById('bg-music');
+        let playing = false;
+        function toggleMusic() {
+            playing ? music.pause() : music.play();
+            playing = !playing;
+            document.getElementById('music-icon').className = playing ? "fas fa-pause" : "fas fa-music";
+        }
+
+        // --- NAV ACTIVE STATE ---
+        const navIcons = document.querySelectorAll('.nav-icon');
+        navIcons.forEach(icon => {
+            icon.addEventListener('click', function () {
+                navIcons.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+    </script>
+</body>
+
+</html>
